@@ -26,5 +26,5 @@ jobs:
         target: app
         push: true
         tags: |
-          davlum/poet:latest
-          davlum/poet:${{ github.ref_name }}
+          poeticasonoramx/poet:latest
+          poeticasonoramx/poet:${{ github.ref_name }}
