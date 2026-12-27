@@ -1,4 +1,4 @@
-FROM python:3.7-slim as app
+FROM python:3.12-slim AS app
 
 RUN apt-get update -y && apt-get install -y \
             build-essential \
@@ -6,8 +6,7 @@ RUN apt-get update -y && apt-get install -y \
             gettext \
             libavcodec-extra \
             gcc \
-            libpcre3 \
-            libpcre3-dev \
+            libpcre2-dev \
         && apt-get clean
 
 RUN adduser --disabled-password poetica

@@ -11,64 +11,64 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
-        migrations.AlterField(
-            model_name='entitytoentityrel',
-            name='from_entity',
-            field=models.ForeignKey(db_column='from_entity', on_delete=django.db.models.deletion.CASCADE, related_name='ee_from_model', to='app.Entity'),
-        ),
-        migrations.AlterField(
-            model_name='entitytoentityrel',
-            name='to_entity',
-            field=models.ForeignKey(db_column='to_entity', on_delete=django.db.models.deletion.CASCADE, related_name='ee_to_model', to='app.Entity'),
-        ),
-        migrations.AlterField(
-            model_name='entitytoworkrel',
-            name='from_entity',
-            field=models.ForeignKey(db_column='from_entity', on_delete=django.db.models.deletion.CASCADE, related_name='ew_from_model', to='app.Entity'),
-        ),
-        migrations.AlterField(
-            model_name='entitytoworkrel',
-            name='to_work',
-            field=models.ForeignKey(db_column='to_work', on_delete=django.db.models.deletion.CASCADE, related_name='ew_to_model', to='app.Work'),
-        ),
-        migrations.AlterField(
-            model_name='historicalentitytoentityrel',
-            name='from_entity',
-            field=models.ForeignKey(blank=True, db_column='from_entity', db_constraint=False, null=True, on_delete=django.db.models.deletion.DO_NOTHING, related_name='+', to='app.Entity'),
-        ),
-        migrations.AlterField(
-            model_name='historicalentitytoentityrel',
-            name='to_entity',
-            field=models.ForeignKey(blank=True, db_column='to_entity', db_constraint=False, null=True, on_delete=django.db.models.deletion.DO_NOTHING, related_name='+', to='app.Entity'),
-        ),
-        migrations.AlterField(
-            model_name='historicalentitytoworkrel',
-            name='from_entity',
-            field=models.ForeignKey(blank=True, db_column='from_entity', db_constraint=False, null=True, on_delete=django.db.models.deletion.DO_NOTHING, related_name='+', to='app.Entity'),
-        ),
-        migrations.AlterField(
-            model_name='historicalentitytoworkrel',
-            name='to_work',
-            field=models.ForeignKey(blank=True, db_column='to_work', db_constraint=False, null=True, on_delete=django.db.models.deletion.DO_NOTHING, related_name='+', to='app.Work'),
-        ),
-        migrations.AlterField(
-            model_name='historicalworktoworkrel',
-            name='from_work',
-            field=models.ForeignKey(blank=True, db_column='from_work', db_constraint=False, null=True, on_delete=django.db.models.deletion.DO_NOTHING, related_name='+', to='app.Work'),
-        ),
-        migrations.AlterField(
-            model_name='historicalworktoworkrel',
-            name='to_work',
-            field=models.ForeignKey(blank=True, db_column='to_work', db_constraint=False, null=True, on_delete=django.db.models.deletion.DO_NOTHING, related_name='+', to='app.Work'),
-        ),
-        migrations.AlterField(
-            model_name='worktoworkrel',
-            name='from_work',
-            field=models.ForeignKey(db_column='from_work', on_delete=django.db.models.deletion.CASCADE, related_name='ww_from_model', to='app.Work'),
-        ),
-        migrations.AlterField(
-            model_name='worktoworkrel',
-            name='to_work',
-            field=models.ForeignKey(db_column='to_work', on_delete=django.db.models.deletion.CASCADE, related_name='ww_to_model', to='app.Work'),
+        migrations.RunSQL("""
+        DO $$
+        DECLARE
+            relation text;
+            old_name text;
+            new_name text;
+        BEGIN
+            FOREACH relation IN ARRAY ARRAY[
+                'poet_entity_to_entity_rel',
+                'poet_entity_to_work_rel',
+                'poet_work_to_work_rel',
+                'poet_historicalentitytoentityrel',
+                'poet_historicalentitytoworkrel',
+                'poet_historicalworktoworkrel',
+                'app_historicalentitytoentityrel',
+                'app_historicalentitytoworkrel',
+                'app_historicalworktoworkrel'
+            ] LOOP
+                FOR old_name, new_name IN
+                    SELECT * FROM (VALUES
+                        ('from_entity_id_id', 'from_entity'),
+                        ('from_entity_id', 'from_entity'),
+                        ('to_entity_id', 'to_entity'),
+                        ('from_work_id', 'from_work'),
+                        ('to_work_id_id', 'to_work'),
+                        ('to_work_id', 'to_work')
+                    ) AS columns(old_name, new_name)
+                LOOP
+                    IF EXISTS (
+                        SELECT 1 FROM information_schema.columns
+                        WHERE table_name = relation AND column_name = old_name
+                    ) AND NOT EXISTS (
+                        SELECT 1 FROM information_schema.columns
+                        WHERE table_name = relation AND column_name = new_name
+                    ) THEN
+                        EXECUTE format('ALTER TABLE %I RENAME COLUMN %I TO %I', relation, old_name, new_name);
+                    END IF;
+                END LOOP;
+            END LOOP;
+        END
+        $$;
+        """),
+        migrations.SeparateDatabaseAndState(
+            database_operations=[],
+            state_operations=[
+                migrations.RemoveField(model_name='entitytoentityrel', name='from_entity_id'),
+                migrations.AlterField(model_name='entitytoentityrel', name='from_entity', field=models.ForeignKey(db_column='from_entity', on_delete=django.db.models.deletion.CASCADE, related_name='ee_from_model', to='app.Entity')),
+                migrations.AlterField(model_name='entitytoentityrel', name='to_entity', field=models.ForeignKey(db_column='to_entity', on_delete=django.db.models.deletion.CASCADE, related_name='ee_to_model', to='app.Entity')),
+                migrations.AlterField(model_name='entitytoworkrel', name='from_entity', field=models.ForeignKey(db_column='from_entity', on_delete=django.db.models.deletion.CASCADE, related_name='ew_from_model', to='app.Entity')),
+                migrations.AlterField(model_name='entitytoworkrel', name='to_work', field=models.ForeignKey(db_column='to_work', on_delete=django.db.models.deletion.CASCADE, related_name='ew_to_model', to='app.Work')),
+                migrations.AlterField(model_name='historicalentitytoentityrel', name='from_entity', field=models.ForeignKey(blank=True, db_column='from_entity', db_constraint=False, null=True, on_delete=django.db.models.deletion.DO_NOTHING, related_name='+', to='app.Entity')),
+                migrations.AlterField(model_name='historicalentitytoentityrel', name='to_entity', field=models.ForeignKey(blank=True, db_column='to_entity', db_constraint=False, null=True, on_delete=django.db.models.deletion.DO_NOTHING, related_name='+', to='app.Entity')),
+                migrations.AlterField(model_name='historicalentitytoworkrel', name='from_entity', field=models.ForeignKey(blank=True, db_column='from_entity', db_constraint=False, null=True, on_delete=django.db.models.deletion.DO_NOTHING, related_name='+', to='app.Entity')),
+                migrations.AlterField(model_name='historicalentitytoworkrel', name='to_work', field=models.ForeignKey(blank=True, db_column='to_work', db_constraint=False, null=True, on_delete=django.db.models.deletion.DO_NOTHING, related_name='+', to='app.Work')),
+                migrations.AlterField(model_name='historicalworktoworkrel', name='from_work', field=models.ForeignKey(blank=True, db_column='from_work', db_constraint=False, null=True, on_delete=django.db.models.deletion.DO_NOTHING, related_name='+', to='app.Work')),
+                migrations.AlterField(model_name='historicalworktoworkrel', name='to_work', field=models.ForeignKey(blank=True, db_column='to_work', db_constraint=False, null=True, on_delete=django.db.models.deletion.DO_NOTHING, related_name='+', to='app.Work')),
+                migrations.AlterField(model_name='worktoworkrel', name='from_work', field=models.ForeignKey(db_column='from_work', on_delete=django.db.models.deletion.CASCADE, related_name='ww_from_model', to='app.Work')),
+                migrations.AlterField(model_name='worktoworkrel', name='to_work', field=models.ForeignKey(db_column='to_work', on_delete=django.db.models.deletion.CASCADE, related_name='ww_to_model', to='app.Work')),
+            ],
         ),
     ]

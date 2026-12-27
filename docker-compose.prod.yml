@@ -2,7 +2,7 @@ version: '3'
 services:
   db:
     restart: always
-    image: postgres:12-alpine
+    image: postgres:17-alpine
     env_file: /home/poetica/environ
     volumes:
     - /home/www/pg_data:/var/lib/postgresql/data/
