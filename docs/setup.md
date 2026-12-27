@@ -48,7 +48,7 @@ python manage.py dumpdata --exclude auth --exclude contenttypes --exclude simple
 
 Further documentation can be found on the [Django docs][1].
 
-[1]: https://docs.djangoproject.com/en/3.2/ref/django-admin/#dumpdata
+[1]: https://docs.djangoproject.com/en/5.2/ref/django-admin/#dumpdata
 
 ## Deployment
 
