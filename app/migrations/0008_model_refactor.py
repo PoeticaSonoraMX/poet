@@ -2,7 +2,6 @@
 
 from django.conf import settings
 import django.contrib.postgres.fields
-import django.contrib.postgres.fields.jsonb
 from django.db import migrations, models
 import django.db.models.deletion
 import simple_history.models
@@ -33,7 +32,7 @@ class Migration(migrations.Migration):
                 ('file_path', models.FilePathField(blank=True, null=True)),
                 ('tags', django.contrib.postgres.fields.ArrayField(base_field=models.CharField(max_length=200), blank=True, default=list, null=True, size=None)),
                 ('comments', models.TextField(blank=True, null=True)),
-                ('additional_data', django.contrib.postgres.fields.jsonb.JSONField(blank=True, null=True)),
+                ('additional_data', models.JSONField(blank=True, null=True)),
                 ('release_state', models.CharField(choices=[('PUBLICADO', 'Published'), ('DEPOSITAR', 'Deposited'), ('PENDIENTE', 'Pending'), ('REJECTED', 'Rejected')], default='PENDIENTE', max_length=32)),
             ],
             options={
@@ -52,7 +51,7 @@ class Migration(migrations.Migration):
                 ('from_date_end', models.DateField(blank=True, null=True)),
                 ('to_date_end', models.DateField(blank=True, null=True)),
                 ('comment', models.TextField(blank=True, null=True)),
-                ('additional_data', django.contrib.postgres.fields.jsonb.JSONField(blank=True, null=True)),
+                ('additional_data', models.JSONField(blank=True, null=True)),
                 ('from_model', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='from_entity', to='app.Entity')),
                 ('to_model', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='to_entity', to='app.Entity')),
             ],
@@ -67,7 +66,7 @@ class Migration(migrations.Migration):
                 ('id', models.AutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('role', models.CharField(choices=[('Lectura en voz alta', 'Lectura en voz alta'), ('Interpretación musical', 'Interpretación musical'), ('Ingeniería de sonido', 'Ingeniería de sonido'), ('Producción', 'Producción'), ('Dirección', 'Dirección'), ('Post-producción', 'Post-producción'), ('Auxiliar de sonido', 'Auxiliar de sonido'), ('Contribuidor', 'Contribuidor'), ('Publicador', 'Publicador'), ('Composición', 'Composición'), ('Traducción', 'Traducción')], max_length=128)),
                 ('comments', models.TextField(blank=True, null=True)),
-                ('additional_data', django.contrib.postgres.fields.jsonb.JSONField(blank=True, null=True)),
+                ('additional_data', models.JSONField(blank=True, null=True)),
                 ('from_model', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='app.Entity')),
             ],
             options={
@@ -92,7 +91,7 @@ class Migration(migrations.Migration):
                 ('file_path', models.FilePathField(blank=True, null=True)),
                 ('tags', django.contrib.postgres.fields.ArrayField(base_field=models.CharField(max_length=200), blank=True, default=list, null=True, size=None)),
                 ('comments', models.TextField(blank=True, null=True)),
-                ('additional_data', django.contrib.postgres.fields.jsonb.JSONField(blank=True, null=True)),
+                ('additional_data', models.JSONField(blank=True, null=True)),
                 ('release_state', models.CharField(choices=[('PUBLICADO', 'Published'), ('DEPOSITAR', 'Deposited'), ('PENDIENTE', 'Pending'), ('REJECTED', 'Rejected')], default='PENDIENTE', max_length=32)),
                 ('history_id', models.AutoField(primary_key=True, serialize=False)),
                 ('history_change_reason', models.CharField(max_length=100, null=True)),
@@ -118,7 +117,7 @@ class Migration(migrations.Migration):
                 ('from_date_end', models.DateField(blank=True, null=True)),
                 ('to_date_end', models.DateField(blank=True, null=True)),
                 ('comment', models.TextField(blank=True, null=True)),
-                ('additional_data', django.contrib.postgres.fields.jsonb.JSONField(blank=True, null=True)),
+                ('additional_data', models.JSONField(blank=True, null=True)),
                 ('history_id', models.AutoField(primary_key=True, serialize=False)),
                 ('history_change_reason', models.CharField(max_length=100, null=True)),
                 ('history_date', models.DateTimeField()),
@@ -140,7 +139,7 @@ class Migration(migrations.Migration):
                 ('id', models.IntegerField(auto_created=True, blank=True, db_index=True, verbose_name='ID')),
                 ('role', models.CharField(choices=[('Lectura en voz alta', 'Lectura en voz alta'), ('Interpretación musical', 'Interpretación musical'), ('Ingeniería de sonido', 'Ingeniería de sonido'), ('Producción', 'Producción'), ('Dirección', 'Dirección'), ('Post-producción', 'Post-producción'), ('Auxiliar de sonido', 'Auxiliar de sonido'), ('Contribuidor', 'Contribuidor'), ('Publicador', 'Publicador'), ('Composición', 'Composición'), ('Traducción', 'Traducción')], max_length=128)),
                 ('comments', models.TextField(blank=True, null=True)),
-                ('additional_data', django.contrib.postgres.fields.jsonb.JSONField(blank=True, null=True)),
+                ('additional_data', models.JSONField(blank=True, null=True)),
                 ('history_id', models.AutoField(primary_key=True, serialize=False)),
                 ('history_change_reason', models.CharField(max_length=100, null=True)),
                 ('history_date', models.DateTimeField()),
@@ -170,7 +169,7 @@ class Migration(migrations.Migration):
                 ('file_type', models.CharField(choices=[('AUDIO', 'Audio'), ('IMAGE', 'Image')], max_length=25, null=True)),
                 ('tags', django.contrib.postgres.fields.ArrayField(base_field=models.CharField(max_length=200), blank=True, default=list, null=True, size=None)),
                 ('comments', models.TextField(blank=True, null=True)),
-                ('additional_data', django.contrib.postgres.fields.jsonb.JSONField(blank=True, null=True)),
+                ('additional_data', models.JSONField(blank=True, null=True)),
                 ('release_state', models.CharField(choices=[('PUBLICADO', 'Published'), ('DEPOSITAR', 'Deposited'), ('PENDIENTE', 'Pending'), ('REJECTED', 'Rejected')], default='PENDIENTE', max_length=32)),
                 ('copyright', models.TextField(blank=True, null=True)),
                 ('copyright_country', models.TextField(blank=True, null=True)),
@@ -196,7 +195,7 @@ class Migration(migrations.Migration):
                 ('order', models.IntegerField(blank=True, null=True)),
                 ('role', models.TextField(blank=True, null=True)),
                 ('comments', models.TextField(blank=True, null=True)),
-                ('additional_data', django.contrib.postgres.fields.jsonb.JSONField(blank=True, null=True)),
+                ('additional_data', models.JSONField(blank=True, null=True)),
                 ('history_id', models.AutoField(primary_key=True, serialize=False)),
                 ('history_change_reason', models.CharField(max_length=100, null=True)),
                 ('history_date', models.DateTimeField()),
@@ -224,7 +223,7 @@ class Migration(migrations.Migration):
                 ('file_type', models.CharField(choices=[('AUDIO', 'Audio'), ('IMAGE', 'Image')], max_length=25, null=True)),
                 ('tags', django.contrib.postgres.fields.ArrayField(base_field=models.CharField(max_length=200), blank=True, default=list, null=True, size=None)),
                 ('comments', models.TextField(blank=True, null=True)),
-                ('additional_data', django.contrib.postgres.fields.jsonb.JSONField(blank=True, null=True)),
+                ('additional_data', models.JSONField(blank=True, null=True)),
                 ('release_state', models.CharField(choices=[('PUBLICADO', 'Published'), ('DEPOSITAR', 'Deposited'), ('PENDIENTE', 'Pending'), ('REJECTED', 'Rejected')], default='PENDIENTE', max_length=32)),
                 ('copyright', models.TextField(blank=True, null=True)),
                 ('copyright_country', models.TextField(blank=True, null=True)),
@@ -243,7 +242,7 @@ class Migration(migrations.Migration):
                 ('order', models.IntegerField(blank=True, null=True)),
                 ('role', models.TextField(blank=True, null=True)),
                 ('comments', models.TextField(blank=True, null=True)),
-                ('additional_data', django.contrib.postgres.fields.jsonb.JSONField(blank=True, null=True)),
+                ('additional_data', models.JSONField(blank=True, null=True)),
                 ('from_model', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='from_work', to='app.Work')),
                 ('to_model', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='to_work', to='app.Work')),
             ],

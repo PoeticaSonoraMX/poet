@@ -161,7 +161,7 @@ class Migration(migrations.Migration):
             fields=[
                 ('instrumento_id', models.AutoField(primary_key=True, serialize=False)),
                 ('nom_inst', models.TextField()),
-                ('electronico', models.NullBooleanField()),
+                ('electronico', models.BooleanField(blank=True, null=True)),
                 ('instrumento_comentario', models.TextField(blank=True, null=True)),
                 ('familia_instr', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.DO_NOTHING, to='app.FamiliaInstrumento')),
             ],

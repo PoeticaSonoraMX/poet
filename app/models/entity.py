@@ -2,7 +2,7 @@ from django.db import models
 from app.models.choices import PENDING, RELEASE_STATES_CHOICES, validate_date
 from django.utils.translation import gettext, gettext_lazy as _
 from simple_history.models import HistoricalRecords
-from django.contrib.postgres.fields import JSONField
+from django.db.models import JSONField
 from django.core.exceptions import ValidationError
 from app.models.work import Work
 

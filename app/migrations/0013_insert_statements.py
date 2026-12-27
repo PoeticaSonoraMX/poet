@@ -90,7 +90,7 @@ class Migration(migrations.Migration):
              FROM persona_grupo
         )
         INSERT INTO poet_entity_to_entity_rel (
-          from_entity_id, to_entity_id, contains, role, additional_data
+          from_entity_id_id, to_entity_id, contains, role, additional_data
           )  SELECT * FROM inserts;"""),
 
         migrations.RunSQL("""

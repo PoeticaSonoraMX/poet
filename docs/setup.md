@@ -15,6 +15,14 @@ If you find yourself needing to update PostgreSQL, I recommend [this tutorial][p
 
 [pg-tut]: https://www.pontikis.net/blog/update-postgres-major-version-in-debian
 
+## PostgreSQL upgrade
+
+Django 5.2 requires PostgreSQL 14 or newer. Before changing the Compose image to
+PostgreSQL 17, back up the database and upgrade or restore the existing data
+directory with PostgreSQL's supported major-version upgrade procedure. Do not
+point the PostgreSQL 17 container at a PostgreSQL 12 data directory without
+performing the upgrade first.
+
 ## Translation
 
 In order to generate the Spanish language translation files:
