@@ -35,12 +35,7 @@ if not DEBUG:
         'localhost'
     ]
 
-DEV_APPS = []
-
 # Application definition
-if DEBUG:
-    DEV_APPS = ['django_nose']
-
 INSTALLED_APPS = [
     'django_jinja',
     'simple_history',
@@ -52,7 +47,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django.contrib.postgres'
-] + DEV_APPS
+]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -105,11 +100,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
             ],
             "extensions": [
-                "jinja2.ext.do",
-                "jinja2.ext.loopcontrols",
-                "jinja2.ext.with_",
                 "jinja2.ext.i18n",
-                "jinja2.ext.autoescape",
                 "django_jinja.builtins.extensions.CsrfExtension",
                 "django_jinja.builtins.extensions.CacheExtension",
                 "django_jinja.builtins.extensions.TimezoneExtension",
@@ -179,8 +170,6 @@ TIME_ZONE = 'UTC'
 
 USE_I18N = True
 
-USE_L10N = True
-
 USE_TZ = True
 
 
@@ -212,12 +201,3 @@ EMAIL_BACKEND = os.environ['EMAIL_BACKEND']
 LOCALE_PATHS = (
     os.path.join(BASE_DIR, "locale"),
 )
-
-# Use nose to run all tests
-TEST_RUNNER = 'django_nose.NoseTestSuiteRunner'
-
-# Tell nose to measure coverage on the app
-NOSE_ARGS = [
-    '--with-coverage',
-    '--cover-package=app',
-]

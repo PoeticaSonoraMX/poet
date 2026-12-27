@@ -23,7 +23,7 @@ class Migration(migrations.Migration):
             ) a ON s.old_id = a.series_id
         )
         INSERT INTO poet_work_to_work_rel (
-          from_work_id, to_work_id, contains, role_id
+          from_work_id, to_work_id_id, contains, role_id
           )  SELECT * FROM inserts;"""),
 
         migrations.RunSQL("""
@@ -51,7 +51,7 @@ class Migration(migrations.Migration):
             ) t ON s.old_id = t.series_id
         )
         INSERT INTO poet_work_to_work_rel (
-          from_work_id, to_work_id, contains, role_id, "order"
+          from_work_id, to_work_id_id, contains, role_id, "order"
           )  SELECT * FROM inserts;"""),
 
         migrations.RunSQL("""
