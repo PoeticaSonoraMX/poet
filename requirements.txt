@@ -1,3 +1,4 @@
+audioop-lts==0.3.1
 certifi==2026.11.20
 chardet==7.8.0
 Django==5.2.20
