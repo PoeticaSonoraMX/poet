@@ -90,10 +90,6 @@ class Migration(migrations.Migration):
         ),
         migrations.RemoveField(
             model_name='grupo',
-            name='part',
-        ),
-        migrations.RemoveField(
-            model_name='grupo',
             name='personas',
         ),
         migrations.RemoveField(
@@ -215,10 +211,6 @@ class Migration(migrations.Migration):
             model_name='persona',
             name='mod',
         ),
-        migrations.RemoveField(
-            model_name='persona',
-            name='part',
-        ),
         migrations.AlterUniqueTogether(
             name='personagrupo',
             unique_together=set(),
@@ -294,6 +286,14 @@ class Migration(migrations.Migration):
         migrations.RemoveField(
             model_name='usuario',
             name='pers_email',
+        ),
+        migrations.RemoveField(
+            model_name='persona',
+            name='part',
+        ),
+        migrations.RemoveField(
+            model_name='grupo',
+            name='part',
         ),
         migrations.RemoveField(
             model_name='usuario',
